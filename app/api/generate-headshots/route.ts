@@ -101,7 +101,7 @@ export async function POST(request: Request) {
 
   const quality = normalizeQuality(formData.get("quality"));
   const outputFormat = normalizeFormat(formData.get("outputFormat"));
-  const mimeType = `image/${outputFormat === "jpg" ? "jpeg" : outputFormat}`;
+  const mimeType = `image/${outputFormat}`;
   const imageBytes = Buffer.from(await image.arrayBuffer());
   const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 

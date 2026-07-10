@@ -32,13 +32,25 @@ export function loadGenerations(): Generation[] {
 
 export function saveGeneration(generation: Generation): Generation[] {
   const next = [generation, ...loadGenerations()].slice(0, MAX_STORED_GENERATIONS);
-  window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+  } catch {
+    // Quota can be tight for base64 images; keep the UI result even if persistence fails.
+  }
+
   return next;
 }
 
 export function replaceGenerations(generations: Generation[]): Generation[] {
   const next = generations.slice(0, MAX_STORED_GENERATIONS);
-  window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+  } catch {
+    // Favorites are non-critical if the browser refuses local persistence.
+  }
+
   return next;
 }
 
